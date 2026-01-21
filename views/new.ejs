@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Book</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+    <h1>Add a new Book</h1>
+
+    <form action="/books" method="post">
+        <label>Title</label><br>
+        <input type="text" name="title" required><br><br>
+
+        <label>Author</label><br>
+        <input type="text" name="author"><br><br>
+
+        <label>ISBN</label><br>
+        <input type="text" name="isbn"><br><br>
+
+        <!-- <label>Rating (1-10)</label><br> -->
+        <label>Rating</label><br>
+
+<div class="stars">
+  <input type="radio" id="star5" name="rating" value="10">
+  <label for="star5">★</label>
+
+  <input type="radio" id="star4" name="rating" value="8">
+  <label for="star4">★</label>
+
+  <input type="radio" id="star3" name="rating" value="6">
+  <label for="star3">★</label>
+
+  <input type="radio" id="star2" name="rating" value="4">
+  <label for="star2">★</label>
+
+  <input type="radio" id="star1" name="rating" value="2">
+  <label for="star1">★</label>
+</div>
+<br>
+<br><br>
+
+        <label>Date Read</label><br>
+        <input type="date" name="date_read" placeholder="Optional (e.g. 9780143127741)"><br><br>
+
+        <label>Notes</label>
+        <textarea name="notes" rows="4"></textarea><br><br>
+
+        <button type="submit">Save Book</button>
+    </form>
+    <br>
+    <a href="/">⬅ Back</a>
+
+</div>
+</body>
+</html>

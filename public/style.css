@@ -1,0 +1,294 @@
+/* Reset & Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Georgia", "Times New Roman", serif;
+  color: #222;
+  line-height: 1.6;
+
+  /* Animated background */
+  background: linear-gradient(
+    120deg,
+    #da3232,
+    #f3efe9,
+    #291c0b
+  );
+  background-size: 150% 150%;
+  animation: backgroundFlow 15s ease infinite;
+}
+
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Primary Button */
+.button {
+  background: #111;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 1rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.button:hover {
+  background: #c76565;
+  text-decoration: none;
+  /* box-shadow: #111 2px; */
+}
+
+/* Links */
+a {
+  color: #2a5bd7;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Sort Bar */
+.sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  margin-bottom: 35px;
+  font-size: 0.85rem;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+}
+
+.sort-bar span {
+  color: #555;
+  font-weight: 600;
+}
+
+.sort-bar a {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #f2f2f2;
+  color: #333;
+  font-size: 0.8rem;
+}
+
+.sort-bar a:hover {
+  background: #e6e6e6;
+  text-decoration: none;
+}
+
+
+/* Book Card */
+.book {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 14px;
+  display: flex;
+  gap: 25px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Book Cover */
+.cover {
+  width: 120px;
+  height: auto;
+  border-radius: 6px;
+  flex-shrink: 0;
+  border: #111 2px solid;
+}
+
+/* Book Content */
+.book-content {
+  flex: 1;
+}
+
+.book-content h3 {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+/* Metadata Row */
+.meta {
+  display: flex;
+  gap: 15px;
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+/* Notes */
+.book-content p {
+  font-size: 0.95rem;
+  color: #333;
+  margin-top: 6px;
+}
+
+/* Actions */
+.actions {
+  margin-top: 20px;
+  font-size: 0.85rem;
+  height: 20px;
+}
+
+.actions a {
+  margin-right: 14px;
+  color: #2a5bd7;
+}
+
+.actions button {
+  background: none;
+  border: none;
+  color: #a00000;
+  /* cursor: pointer; */
+  font-size: 0.85rem; /* smaller */
+  padding: 0;
+}
+
+/* .actions button:hover {
+  text-decoration: none;
+} */
+
+
+/* Forms */
+form {
+  background: rgb(230, 225, 225);
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 9px;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2a5bd7;
+}
+
+/* Form Button */
+form button {
+  background: #111;
+  /* color: white; */
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+/* form button:hover {
+  background: #ce7c7c;
+} */
+
+/* Empty State */
+.container > p {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+  .book {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cover {
+    width: 140px;
+  }
+
+  .meta {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+/* Fix delete button ugly background */
+.delete-form {
+  display: inline;
+  background: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+}
+
+.delete-form button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.85rem;
+  color: #b00020;
+  cursor: pointer;
+}
+
+.delete-form :hover {
+  text-decoration:underline;
+}
+
+@keyframes backgroundFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.log-in{
+  background-color: #c76565;
+  font-size: 1rem;
+  font-weight:700;
+  margin: 2px;
+  padding: 8px 8px 8px 8px;
+}

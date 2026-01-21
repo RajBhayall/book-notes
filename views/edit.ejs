@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Book</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+  <h1>✏️ Edit Book</h1>
+
+  <% if(book.isbn){ %>
+    <img 
+    src="https://covers.openlibrary.org/b/isbn/<%= book.isbn %>-M.jpg" 
+    alt="Book-Cover"
+    class="cover"
+    >
+ <% } %>
+
+  <form action="/books/<%= book.id %>/edit" method="POST">
+
+    <label>Title</label><br>
+    <input type="text" name="title" value="<%= book.title %>" required><br><br>
+
+    <label>Author</label><br>
+    <input type="text" name="author" value="<%= book.author %>"><br><br>
+
+    <label>ISBN</label><br>
+    <input type="text" name="isbn" value="<%= book.isbn %>"><br><br>
+
+    <!-- <label>Rating (1–10)</label><br> -->
+    <label>Rating</label><br>
+
+<div class="stars">
+  <input type="radio" id="e5" name="rating" value="10" <%= book.rating == 10 ? "checked" : "" %>>
+  <label for="e5">★</label>
+
+  <input type="radio" id="e4" name="rating" value="8" <%= book.rating == 8 ? "checked" : "" %>>
+  <label for="e4">★</label>
+
+  <input type="radio" id="e3" name="rating" value="6" <%= book.rating == 6 ? "checked" : "" %>>
+  <label for="e3">★</label>
+
+  <input type="radio" id="e2" name="rating" value="4" <%= book.rating == 4 ? "checked" : "" %>>
+  <label for="e2">★</label>
+
+  <input type="radio" id="e1" name="rating" value="2" <%= book.rating == 2 ? "checked" : "" %>>
+  <label for="e1">★</label>
+</div>
+<br>
+<br><br>
+
+    <label>Date Read</label><br>
+    <input
+      type="date"
+      name="date_read"
+      value="<%= book.deta_read ? book.deta_read.toISOString().split('T')[0] : '' %>"
+
+    ><br><br>
+
+    <label>Notes</label><br>
+    <textarea name="notes" rows="4"><%= book.notes %></textarea><br><br>
+
+    <button type="submit">Update Book</button>
+  </form>
+
+  <br>
+  <a href="/">⬅ Back</a>
+
+</div>
+
+</body>
+</html>
